@@ -1,0 +1,696 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>+Altura</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;700;800&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            /* Colors */
+            --cyber-yellow: #00FF6A;
+            --deep-onyx: #0A0A0A;
+            --charcoal: #171717;
+            --pure-white: #FFFFFF;
+            --deep-gray: #262626;
+
+            /* Typography */
+            --font-main: 'Inter', sans-serif;
+            --text-8xl: 6rem;
+            --text-6xl: 3.75rem;
+            --text-xl: 1.25rem;
+            --text-sm: 0.875rem;
+            --text-tiny: 0.625rem;
+
+            /* Radii */
+            --radius-pill: 9999px;
+            --radius-glass: 32px;
+            --radius-liquid-subtle: 40px;
+            --radius-liquid-extreme: 120px;
+
+            /* Easing */
+            --fluid-ease: cubic-bezier(0.22, 1, 0.36, 1);
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: var(--font-main);
+            background-color: var(--deep-onyx);
+            color: var(--pure-white);
+            overflow-x: hidden;
+            -webkit-font-smoothing: antialiased;
+        }
+
+        /* Typography Utilities */
+        .text-hero {
+            font-size: clamp(3rem, 8vw, var(--text-8xl));
+            font-weight: 800;
+            letter-spacing: -0.04em;
+            line-height: 1.1;
+            color: var(--deep-onyx);
+        }
+
+        .text-sub {
+            font-size: var(--text-xl);
+            font-weight: 500;
+            opacity: 0.8;
+            color: var(--deep-onyx);
+            line-height: 1.4;
+        }
+
+        .text-body {
+            font-size: var(--text-sm);
+            font-weight: 400;
+            line-height: 1.6;
+        }
+
+        .text-label {
+            font-size: var(--text-tiny);
+            text-transform: uppercase;
+            letter-spacing: 0.1em;
+            font-weight: 700;
+        }
+
+        /* Sections */
+        .hero-section {
+            background-color: var(--cyber-yellow);
+            min-height: 90vh;
+            border-bottom-right-radius: var(--radius-liquid-extreme);
+            border-bottom-left-radius: var(--radius-liquid-subtle);
+            padding: clamp(2rem, 5vw, 6rem);
+            position: relative;
+            display: flex;
+            align-items: center;
+            animation: slideUpFluid 1.2s var(--fluid-ease) forwards;
+            z-index: 2;
+            box-shadow: 0 20px 50px rgba(0, 0, 0, 0.5);
+        }
+
+        .void-section {
+            background-color: var(--deep-onyx);
+            min-height: 50vh;
+            padding: clamp(2rem, 5vw, 6rem);
+            padding-top: 10rem;
+            /* Space for the hero bleed */
+            margin-top: -5rem;
+            position: relative;
+            z-index: 1;
+        }
+
+        .yellow-section {
+            background-color: var(--cyber-yellow);
+            color: var(--deep-onyx);
+            padding: clamp(4rem, 8vw, 8rem) clamp(2rem, 5vw, 6rem);
+            border-top-left-radius: var(--radius-liquid-extreme);
+            border-top-right-radius: var(--radius-liquid-subtle);
+            margin-top: 4rem;
+        }
+
+        /* Layout */
+        .container {
+            max-width: 1400px;
+            margin: 0 auto;
+            width: 100%;
+        }
+
+        .hero-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 4rem;
+            align-items: center;
+        }
+
+        .features-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 2rem;
+            margin-top: 4rem;
+        }
+
+        .pricing-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 2rem;
+            margin-top: 4rem;
+            max-width: 900px;
+            margin-inline: auto;
+        }
+
+        .testimonials-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 2rem;
+            margin-top: 4rem;
+        }
+
+        .faq-grid {
+            max-width: 800px;
+            margin: 4rem auto 0;
+            display: grid;
+            gap: 1.5rem;
+        }
+
+        @media (max-width: 968px) {
+
+            .hero-grid,
+            .features-grid,
+            .pricing-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .hero-section {
+                border-bottom-right-radius: 80px;
+                border-bottom-left-radius: 30px;
+            }
+
+            .yellow-section {
+                border-top-left-radius: 80px;
+                border-top-right-radius: 30px;
+            }
+        }
+
+        /* Components */
+        .glass-card {
+            background: rgba(255, 255, 255, 0.15);
+            backdrop-filter: blur(24px);
+            -webkit-backdrop-filter: blur(24px);
+            border: 1px solid rgba(255, 255, 255, 0.3);
+            border-radius: var(--radius-glass);
+            padding: 2.5rem;
+            box-shadow: 0 40px 80px -20px rgba(0, 0, 0, 0.4);
+            position: relative;
+            animation: float 6s ease-in-out infinite;
+        }
+
+        .glass-card-dark {
+            background: rgba(255, 255, 255, 0.05);
+            backdrop-filter: blur(16px);
+            -webkit-backdrop-filter: blur(16px);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            border-radius: var(--radius-glass);
+            padding: 2.5rem;
+        }
+
+        .pill-badge {
+            background-color: var(--cyber-yellow);
+            color: var(--deep-onyx);
+            padding: 0.5rem 1rem;
+            border-radius: var(--radius-pill);
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: 700;
+        }
+
+        .trust-badge {
+            background-color: var(--deep-onyx);
+            color: var(--pure-white);
+            padding: 0.75rem 1.5rem;
+            border-radius: var(--radius-pill);
+            display: inline-flex;
+            align-items: center;
+            gap: 0.5rem;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.2);
+            position: absolute;
+            bottom: -2rem;
+            left: 50%;
+            transform: translateX(-50%);
+            white-space: nowrap;
+        }
+
+        .trust-badge svg {
+            fill: var(--cyber-yellow);
+            width: 20px;
+            height: 20px;
+        }
+
+        .btn-black {
+            background-color: var(--deep-onyx);
+            color: var(--pure-white);
+            padding: 1rem 2.5rem;
+            border-radius: var(--radius-pill);
+            text-decoration: none;
+            font-weight: 600;
+            display: inline-block;
+            transition: transform 0.2s var(--fluid-ease), box-shadow 0.2s var(--fluid-ease);
+            border: none;
+            cursor: pointer;
+            text-align: center;
+        }
+
+        .btn-black:hover {
+            transform: scale(1.05);
+            box-shadow: 0 10px 20px rgba(0, 0, 0, 0.2);
+        }
+
+        .btn-black:active {
+            transform: scale(0.95);
+        }
+
+        .btn-outline {
+            background-color: transparent;
+            color: var(--deep-onyx);
+            padding: 1rem 2.5rem;
+            border-radius: var(--radius-pill);
+            text-decoration: none;
+            font-weight: 600;
+            display: inline-block;
+            border: 2px solid rgba(10, 10, 10, 0.2);
+            transition: transform 0.2s var(--fluid-ease), background 0.2s;
+            cursor: pointer;
+            text-align: center;
+        }
+
+        .btn-outline:hover {
+            transform: scale(1.05);
+            background: rgba(10, 10, 10, 0.05);
+        }
+
+        .btn-outline:active {
+            transform: scale(0.95);
+        }
+
+        /* Specific for dark section buttons */
+        .btn-yellow {
+            background-color: var(--cyber-yellow);
+            color: var(--deep-onyx);
+            padding: 1rem 2.5rem;
+            border-radius: var(--radius-pill);
+            text-decoration: none;
+            font-weight: 600;
+            display: inline-block;
+            transition: transform 0.2s var(--fluid-ease), box-shadow 0.2s var(--fluid-ease);
+            border: none;
+            cursor: pointer;
+            text-align: center;
+        }
+
+        .btn-yellow:hover {
+            transform: scale(1.05);
+            box-shadow: 0 10px 20px rgba(253, 224, 71, 0.2);
+        }
+
+        .btn-yellow:active {
+            transform: scale(0.95);
+        }
+
+        .action-group {
+            display: flex;
+            gap: 1rem;
+            margin-top: 3rem;
+            flex-wrap: wrap;
+        }
+
+        /* Nav */
+        nav {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 6rem;
+        }
+
+        .logo {
+            font-size: 1.5rem;
+            font-weight: 800;
+            color: var(--deep-onyx);
+            letter-spacing: -0.05em;
+        }
+
+        .nav-links {
+            display: flex;
+            gap: 2rem;
+            align-items: center;
+        }
+
+        .nav-links a.link {
+            color: var(--deep-onyx);
+            text-decoration: none;
+            font-weight: 500;
+            font-size: var(--text-sm);
+        }
+
+        /* Logo Ticker / Social Proof */
+        .logo-ticker {
+            display: flex;
+            justify-content: center;
+            gap: 4rem;
+            opacity: 0.8;
+            flex-wrap: wrap;
+            margin-bottom: 4rem;
+        }
+
+        .logo-ticker h3 {
+            font-size: 1.5rem;
+            color: var(--pure-white);
+            font-weight: 700;
+            letter-spacing: -0.02em;
+            text-align: center;
+        }
+
+        .logo-ticker span {
+            display: block;
+            opacity: 0.6;
+            margin-top: 0.2rem;
+            font-size: 0.8rem;
+            font-weight: 500;
+        }
+
+        /* Progress Bar */
+        .progress-track {
+            width: 100%;
+            height: 6px;
+            background: rgba(255, 255, 255, 0.2);
+            border-radius: var(--radius-pill);
+            margin-top: 0.5rem;
+            overflow: hidden;
+        }
+
+        .progress-fill {
+            height: 100%;
+            background: var(--deep-onyx);
+            border-radius: var(--radius-pill);
+            width: 66%;
+        }
+
+        /* Lists */
+        .check-list {
+            list-style: none;
+            margin-bottom: 1.5rem;
+        }
+
+        .check-list li {
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+            margin-bottom: 0.5rem;
+            font-size: 0.9rem;
+            color: rgba(255, 255, 255, 0.9);
+        }
+
+        /* Animations */
+        @keyframes slideUpFluid {
+            0% {
+                transform: translateY(100px);
+                opacity: 0;
+            }
+
+            100% {
+                transform: translateY(0);
+                opacity: 1;
+            }
+        }
+
+        @keyframes float {
+
+            0%,
+            100% {
+                transform: translateY(0);
+            }
+
+            50% {
+                transform: translateY(-15px);
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+    <section class="hero-section">
+        <div class="container">
+            <nav>
+                <img src="Frame 1.png" alt="+Altura Logo" style="height: 96px; object-fit: contain;">
+                <div class="nav-links">
+                    <a href="#" class="link">Como funciona</a>
+                    <a href="#" class="link">Exercícios</a>
+                    <a href="#" class="link">Preços</a>
+                    <a href="#" class="btn-black" style="padding: 0.5rem 1.5rem; font-size: var(--text-sm);">Começar
+                        agora</a>
+                </div>
+            </nav>
+
+            <div class="hero-grid">
+                <div class="hero-content">
+                    <h1 class="text-hero">Cada centímetro<br>conta.</h1>
+                    <p class="text-sub" style="margin-top: 1.5rem; max-width: 480px;">
+                        O único app com rotinas científicas de alongamento para adolescentes que querem aproveitar ao
+                        máximo seu potencial de crescimento — 12 minutos por dia, em casa.
+                    </p>
+                    <div class="action-group">
+                        <button class="btn-black">Começar agora</button>
+                        <button class="btn-outline">Ver como funciona</button>
+                    </div>
+                </div>
+
+                <div class="hero-visual">
+                    <div class="glass-card">
+                        <div
+                            style="display: flex; justify-content: space-between; align-items: flex-start; margin-bottom: 2rem;">
+                            <div>
+                                <p class="text-label" style="color: var(--pure-white);">Sessão matinal · 8 min</p>
+                                <h2 class="text-6xl"
+                                    style="color: var(--pure-white); font-weight: 800; letter-spacing: -0.05em; margin-top: 0.5rem;">
+                                    Rotina de hoje</h2>
+                            </div>
+                        </div>
+
+                        <div
+                            style="background: rgba(255,255,255,0.2); padding: 1.5rem; border-radius: 16px; margin-bottom: 1.5rem;">
+                            <ul class="check-list">
+                                <li style="justify-content: space-between;">
+                                    <span>Cobra · 20s</span>
+                                    <span
+                                        style="background: var(--deep-onyx); color: var(--cyber-yellow); border-radius: 50%; width: 20px; height: 20px; display: inline-flex; align-items: center; justify-content: center; font-size: 10px;">✓</span>
+                                </li>
+                                <li style="justify-content: space-between;">
+                                    <span>Gato-vaca · 20s</span>
+                                    <span
+                                        style="background: var(--deep-onyx); color: var(--cyber-yellow); border-radius: 50%; width: 20px; height: 20px; display: inline-flex; align-items: center; justify-content: center; font-size: 10px;">✓</span>
+                                </li>
+                                <li style="justify-content: space-between; opacity: 0.6;">
+                                    <span>Suspensão · 20s</span>
+                                    <span>→</span>
+                                </li>
+                            </ul>
+                            <div style="margin-top: 1.5rem;">
+                                <div style="display: flex; justify-content: space-between; margin-bottom: 0.5rem;">
+                                    <span class="text-label" style="color: rgba(255,255,255,0.8);">Progresso</span>
+                                    <span class="text-label" style="color: var(--pure-white);">66% completo</span>
+                                </div>
+                                <div class="progress-track">
+                                    <div class="progress-fill"></div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="trust-badge">
+                <span style="font-size: 18px;">⭐</span>
+                <span class="text-label" style="margin-top: 1px;">O APP DE CRESCIMENTO Nº 1 DO BRASIL</span>
+            </div>
+        </div>
+    </section>
+
+    <section class="void-section">
+        <div class="container">
+            <div class="logo-ticker">
+                <h3>10.000+<span>adolescentes</span></h3>
+                <h3>4.9 ★<span>na App Store</span></h3>
+                <h3>+2,3cm<span>em média</span></h3>
+                <h3>92%<span>de retenção</span></h3>
+            </div>
+
+            <div style="max-width: 800px; margin: 0 auto; text-align: center; margin-top: 8rem;">
+                <h2
+                    style="font-size: clamp(2.5rem, 5vw, 4rem); font-weight: 800; letter-spacing: -0.03em; margin-bottom: 2rem;">
+                    Crescer tem<br>método.</h2>
+                <div class="glass-card-dark" style="text-align: left;">
+                    <p class="text-label" style="color: var(--cyber-yellow); margin-bottom: 1rem;">CIÊNCIA DO
+                        CRESCIMENTO</p>
+                    <p class="text-body" style="color: rgba(255,255,255,0.8); font-size: 1.125rem;">
+                        As placas de crescimento em adolescentes respondem diretamente a estímulos físicos consistentes.
+                        Nossos alongamentos foram desenvolvidos para descomprimir a coluna, estimular as epífises e
+                        maximizar a produção natural de hormônio do crescimento — tudo sem sair de casa.
+                    </p>
+                </div>
+            </div>
+
+            <div class="features-grid">
+                <div class="glass-card-dark">
+                    <p class="text-label" style="color: var(--cyber-yellow); margin-bottom: 0.5rem;">ROTINAS DIÁRIAS</p>
+                    <h3 style="font-size: 1.5rem; font-weight: 700; margin-bottom: 1rem;">Manhã e noite. Todo dia.</h3>
+                    <p class="text-body" style="color: rgba(255,255,255,0.7);">Duas sessões de 10-12 minutos com timer,
+                        instruções animadas e contador regressivo. Você só precisa apertar iniciar.</p>
+                </div>
+                <div class="glass-card-dark">
+                    <p class="text-label" style="color: var(--cyber-yellow); margin-bottom: 0.5rem;">STREAK & CALENDÁRIO
+                    </p>
+                    <h3 style="font-size: 1.5rem; font-weight: 700; margin-bottom: 1rem;">Cada dia conta.</h3>
+                    <p class="text-body" style="color: rgba(255,255,255,0.7);">Acompanhe sua sequência de dias no
+                        calendário. Quanto mais você mantém, mais resultados aparecem.</p>
+                </div>
+                <div class="glass-card-dark">
+                    <p class="text-label" style="color: var(--cyber-yellow); margin-bottom: 0.5rem;">100% EM CASA</p>
+                    <h3 style="font-size: 1.5rem; font-weight: 700; margin-bottom: 1rem;">Sem academia. Sem equipamento.
+                    </h3>
+                    <p class="text-body" style="color: rgba(255,255,255,0.7);">Todos os exercícios foram escolhidos para
+                        funcionar no quarto, na sala ou em qualquer espaço pequeno.</p>
+                </div>
+                <div class="glass-card-dark">
+                    <p class="text-label" style="color: var(--cyber-yellow); margin-bottom: 0.5rem;">PROGRESSO REAL</p>
+                    <h3 style="font-size: 1.5rem; font-weight: 700; margin-bottom: 1rem;">Registre cada centímetro.</h3>
+                    <p class="text-body" style="color: rgba(255,255,255,0.7);">Anote sua altura ao longo dos meses e
+                        veja o gráfico de evolução. Resultados que você pode medir.</p>
+                </div>
+            </div>
+
+            <!-- Testimonials -->
+            <div style="margin-top: 8rem;">
+                <h2 style="font-size: 2.5rem; font-weight: 800; text-align: center; margin-bottom: 2rem;">O que dizem os
+                    usuários e pais</h2>
+                <div class="testimonials-grid">
+                    <div class="glass-card-dark">
+                        <p class="text-body" style="font-size: 1.1rem; font-style: italic; margin-bottom: 1.5rem;">"Meu
+                            filho cresceu 3cm em 4 meses. Ele faz sozinho todo dia antes de dormir, sem eu precisar
+                            lembrar."</p>
+                        <p class="text-label" style="color: var(--cyber-yellow);">Carla M., mãe de adolescente de 15
+                            anos</p>
+                    </div>
+                    <div class="glass-card-dark">
+                        <p class="text-body" style="font-size: 1.1rem; font-style: italic; margin-bottom: 1.5rem;">
+                            "Achei que era mais um app inútil. Depois de 2 meses usando todo dia, cresci 2cm e minha
+                            postura melhorou muito."</p>
+                        <p class="text-label" style="color: var(--cyber-yellow);">Gabriel T., 16 anos</p>
+                    </div>
+                    <div class="glass-card-dark">
+                        <p class="text-body" style="font-size: 1.1rem; font-style: italic; margin-bottom: 1.5rem;">"A
+                            rotina noturna virou ritual lá em casa. São 10 minutos que meu filho faz antes de dormir há
+                            3 meses seguidos."</p>
+                        <p class="text-label" style="color: var(--cyber-yellow);">Ricardo P., pai de adolescente de 14
+                            anos</p>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Preços -->
+            <div style="margin-top: 8rem; text-align: center;">
+                <h2 style="font-size: 3rem; font-weight: 800; margin-bottom: 1rem;">Escolha seu plano</h2>
+                <p class="text-body" style="color: rgba(255,255,255,0.7); margin-bottom: 2rem;">Acesso imediato ao método.
+                    Cancele quando quiser.</p>
+
+                <div class="pricing-grid">
+                    <div class="glass-card-dark" style="text-align: left; display: flex; flex-direction: column;">
+                        <h3 class="text-label" style="color: rgba(255,255,255,0.7); margin-bottom: 0.5rem;">MENSAL</h3>
+                        <div style="margin-bottom: -0.2rem;">
+                            <span style="font-size: 1.1rem; font-weight: 500; color: rgba(255,255,255,0.5); text-decoration: line-through;">De R$ 20,00</span>
+                        </div>
+                        <div style="font-size: 2.5rem; font-weight: 800; margin-bottom: 0.5rem;">
+                            R$ 10,00<span style="font-size: 1rem; font-weight: 400; opacity: 0.6;">/1º mês</span>
+                        </div>
+                        <p class="text-body" style="color: var(--cyber-yellow); margin-bottom: 2rem; font-weight: 500;">
+                            50% OFF no início (depois R$20/mês)</p>
+
+                        <ul class="check-list" style="flex: 1;">
+                            <li>✓ Acesso completo</li>
+                            <li>✓ Ambas as rotinas</li>
+                            <li>✓ Calendário de streak</li>
+                            <li>✓ Suporte por email</li>
+                        </ul>
+
+                        <button class="btn-outline"
+                            style="width: 100%; border-color: rgba(255,255,255,0.2); color: var(--pure-white); margin-top: 1.5rem;">Assinar
+                            plano</button>
+                    </div>
+
+                    <div class="glass-card-dark"
+                        style="text-align: left; display: flex; flex-direction: column; border-color: var(--cyber-yellow); box-shadow: 0 0 40px rgba(253, 224, 71, 0.1);">
+                        <div
+                            style="position: absolute; top: -12px; right: 2rem; background: var(--cyber-yellow); color: var(--deep-onyx); padding: 0.25rem 1rem; border-radius: var(--radius-pill); font-size: 0.75rem; font-weight: 700;">
+                            Mais popular</div>
+                        <h3 class="text-label" style="color: rgba(255,255,255,0.7); margin-bottom: 0.5rem;">ANUAL</h3>
+                        <div style="font-size: 2.5rem; font-weight: 800; margin-bottom: 0.5rem;">R$108,00<span
+                                style="font-size: 1rem; font-weight: 400; opacity: 0.6;">/ano</span></div>
+                        <p class="text-body" style="color: var(--cyber-yellow); margin-bottom: 2rem; font-weight: 500;">
+                            Equivale a R$9,00/mês · Maior economia</p>
+
+                        <ul class="check-list" style="flex: 1;">
+                            <li>✓ Tudo do mensal</li>
+                            <li>✓ Histórico completo de altura</li>
+                            <li>✓ Conquistas e badges</li>
+                            <li>✓ Prioridade no suporte</li>
+                        </ul>
+
+                        <button class="btn-yellow" style="width: 100%; margin-top: 1.5rem;">Assinar plano</button>
+                    </div>
+                </div>
+            </div>
+
+            <!-- FAQ -->
+            <div style="margin-top: 8rem; margin-bottom: 4rem;">
+                <h2 style="font-size: 2.5rem; font-weight: 800; text-align: center; margin-bottom: 3rem;">Perguntas
+                    Frequentes</h2>
+                <div class="faq-grid">
+                    <div class="glass-card-dark" style="padding: 1.5rem 2rem;">
+                        <h4 style="font-size: 1.25rem; font-weight: 700; margin-bottom: 0.5rem;">A partir de que idade
+                            posso usar?</h4>
+                        <p class="text-body" style="color: rgba(255,255,255,0.7);">O app foi desenvolvido para
+                            adolescentes de 12 a 18 anos, que ainda estão na fase de crescimento ativo.</p>
+                    </div>
+                    <div class="glass-card-dark" style="padding: 1.5rem 2rem;">
+                        <h4 style="font-size: 1.25rem; font-weight: 700; margin-bottom: 0.5rem;">Quanto tempo leva para
+                            ver resultado?</h4>
+                        <p class="text-body" style="color: rgba(255,255,255,0.7);">A maioria dos usuários nota diferença
+                            na postura nas primeiras 2 semanas. O crescimento de altura é gradual — resultados mais
+                            expressivos aparecem após 60-90 dias de uso consistente.</p>
+                    </div>
+                    <div class="glass-card-dark" style="padding: 1.5rem 2rem;">
+                        <h4 style="font-size: 1.25rem; font-weight: 700; margin-bottom: 0.5rem;">Precisa de equipamento?
+                        </h4>
+                        <p class="text-body" style="color: rgba(255,255,255,0.7);">Não. Todos os exercícios são feitos
+                            com o peso do próprio corpo, no chão ou em pé. Uma barra de porta (opcional, menos de R$50)
+                            potencializa alguns exercícios, mas não é obrigatória.</p>
+                    </div>
+                    <div class="glass-card-dark" style="padding: 1.5rem 2rem;">
+                        <h4 style="font-size: 1.25rem; font-weight: 700; margin-bottom: 0.5rem;">Como funciona a
+                            assinatura?</h4>
+                        <p class="text-body" style="color: rgba(255,255,255,0.7);">A assinatura é cobrada no momento da adesão. 
+                            Você pode cancelar a qualquer momento sem multa, direto pelo app.</p>
+                    </div>
+                    <div class="glass-card-dark" style="padding: 1.5rem 2rem;">
+                        <h4 style="font-size: 1.25rem; font-weight: 700; margin-bottom: 0.5rem;">Funciona em iPhone e
+                            Android?</h4>
+                        <p class="text-body" style="color: rgba(255,255,255,0.7);">Sim, o +Altura está disponível para
+                            iOS e Android.</p>
+                    </div>
+                </div>
+            </div>
+
+        </div>
+    </section>
+
+    <section class="yellow-section">
+        <div class="container" style="text-align: center;">
+            <h2
+                style="font-size: clamp(2.5rem, 5vw, 4.5rem); font-weight: 800; letter-spacing: -0.04em; margin-bottom: 1rem; color: var(--deep-onyx);">
+                Comece hoje.<br>Seus resultados aparecem amanhã.</h2>
+            <p class="text-sub" style="margin-bottom: 3rem; color: var(--deep-onyx);">Comece hoje sua jornada de
+                crescimento sustentável.</p>
+            <button class="btn-black" style="padding: 1.25rem 3rem; font-size: 1.125rem;">Baixar o +Altura</button>
+            <p class="text-label" style="margin-top: 1.5rem; color: rgba(10,10,10,0.6);">Disponível para iOS e Android
+            </p>
+        </div>
+    </section>
+
+</body>
+
+</html>
